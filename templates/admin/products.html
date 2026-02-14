@@ -1,0 +1,31 @@
+<h2>Daftar Produk</h2>
+<a href="/admin/products/add">+ Tambah Produk</a>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Foto</th>
+        <th>Nama</th>
+        <th>Harga</th>
+        <th>Stok</th>
+        <th>Aksi</th>
+    </tr>
+    {% for p in products %}
+    <tr>
+        <td>
+            {% if p.foto_produk %}
+            <img src="{{ p.foto_produk }}" width="60">
+            {% endif %}
+        </td>
+        <td>{{ p.nama_produk }}</td>
+        <td>{{ p.harga }}</td>
+        <td>{{ p.stok }}</td>
+        <td>
+            <a href="/admin/products/edit/{{ p.product_id }}">Edit</a> |
+            <a href="/admin/products/delete/{{ p.product_id }}"
+               onclick="return confirm('Hapus produk ini?')">
+               Hapus
+            </a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
