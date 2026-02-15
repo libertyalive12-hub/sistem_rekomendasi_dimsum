@@ -1,4 +1,4 @@
-from flask import Flask, render_template, redirect, url_for, session
+from flask import Flask, render_template, redirect, url_for, session, request
 from flask_sqlalchemy import SQLAlchemy
 from models import db, User, ProductFeature, Product, Review 
 from config import Config
@@ -7,7 +7,7 @@ app = Flask(__name__)
 app.secret_key = "secret-key-admin"
 
 # database config
-app.config["SQLALCHEMY_DATABASE_URI"] = "mysql+pymysql://username:password@localhost/db_dimsum"
+app.config["SQLALCHEMY_DATABASE_URI"] = "mysql+pymysql://username:password@localhost/dimsum_db"
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
 # hubungkan db ke app
@@ -40,7 +40,7 @@ def admin_products():
         return redirect(url_for("index"))
 
     products = Product.query.all()
-    return render_template("admin/products.html", products=products)
+    return render_template("admin/products.html")
 
 @app.route("/admin/products/add", methods=["GET", "POST"])
 def add_product():
